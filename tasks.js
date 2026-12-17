@@ -11,7 +11,7 @@ const TASKS = [
             "В": "010",
             "Ш": "101"
         },
-        "hash": "682d508e2351cede356a8ed6cf5c5238757ec6e420ed026b81ca4fe2a285fbe1"
+        "hash": "cf554fa6c4d154083be69b6297b0dbd265f5056f36986861bac8e0e6fbab0909"
     },
     {
         "id": "t2",
@@ -32,7 +32,7 @@ const TASKS = [
             "А": "10",
             "К": "111"
         },
-        "hash": "3d883a0e18bee46f740bf37e498731387329ea21a34aa55781086a202959188d"
+        "hash": "b9e83ba10cc4e5e2a420b9cd22fb5a7e7801376ce50a78f34053064f9aa738e3"
     },
     {
         "id": "t4",
@@ -89,7 +89,7 @@ const TASKS = [
             "З": "10110",
             "Т": "1010"
         },
-        "hash": "cc8d84a0ed433f0da387f8a624286ac98badff436a022aea010b3732c51d67d5"
+        "hash": "b7e6b17fe8702e183b2b495934c7bf3cc1f93222556d1352237eb38608ea07f0"
     },
     {
         "id": "t9",
@@ -99,7 +99,7 @@ const TASKS = [
             "А": "00",
             "Д": "1011"
         },
-        "hash": "0036b5f93ddb9056b18c3f9ef780859b92eff2223fa4d4ec463404ad93b6d8e2"
+        "hash": "b740539eb6a32baa156b2c56beadabdc1f82330fa96b21a501aa789f15e9e699"
     },
     {
         "id": "t10",
@@ -109,7 +109,7 @@ const TASKS = [
             "В": "010",
             "С": "011"
         },
-        "hash": "957caede92dfa20589d09bb6d0efcf5d77e6aa38c2b93dec3dba267c3d478c9d"
+        "hash": "0036b5f93ddb9056b18c3f9ef780859b92eff2223fa4d4ec463404ad93b6d8e2"
     },
     {
         "id": "t11",
@@ -120,7 +120,7 @@ const TASKS = [
             "В": "011",
             "Д": "100"
         },
-        "hash": "3aded30c7c5bb48c9ebef43d2f136489654c005a2eef1cf0c37df51af325736e"
+        "hash": "797a4d146b630bf28ba05706ff828865300c90fc184f8f3071460877d4e18aa3"
     },
     {
         "id": "t12",
@@ -148,7 +148,7 @@ const TASKS = [
             "Ю": "011",
             "Е": "10"
         },
-        "hash": "3aded30c7c5bb48c9ebef43d2f136489654c005a2eef1cf0c37df51af325736e"
+        "hash": "b740539eb6a32baa156b2c56beadabdc1f82330fa96b21a501aa789f15e9e699"
     },
     {
         "id": "t14",
@@ -170,7 +170,7 @@ const TASKS = [
             "Д": "100",
             "Т": "111"
         },
-        "hash": "511c6fafae20155b5688bfe37b3f2c5077372c1c57cc6c9b0aef7c222be20c26"
+        "hash": "957caede92dfa20589d09bb6d0efcf5d77e6aa38c2b93dec3dba267c3d478c9d"
     },
     {
         "id": "t16",
@@ -212,7 +212,7 @@ const TASKS = [
             "О": "11",
             "М": "101"
         },
-        "hash": "0036b5f93ddb9056b18c3f9ef780859b92eff2223fa4d4ec463404ad93b6d8e2"
+        "hash": "ced5674036c5013200da02f792ba3d53ce53f47c7dc0b823ec7c09b69178be04"
     },
     {
         "id": "t20",
@@ -269,7 +269,7 @@ const TASKS = [
             "О": "01",
             "Л": "10"
         },
-        "hash": "682d508e2351cede356a8ed6cf5c5238757ec6e420ed026b81ca4fe2a285fbe1"
+        "hash": "68a1b83b566f61ae7633794f07848e42718437df59c16f29c767f7aa0c271ca0"
     },
     {
         "id": "t25",
@@ -279,7 +279,7 @@ const TASKS = [
             "А": "0",
             "К": "10"
         },
-        "hash": "797a4d146b630bf28ba05706ff828865300c90fc184f8f3071460877d4e18aa3"
+        "hash": "09ec43ed1613174ed4a9696cec2e38631451540b1f9be5563a26d97384d4435f"
     },
     {
         "id": "t26",
@@ -289,7 +289,7 @@ const TASKS = [
             "О": "0",
             "Л": "10"
         },
-        "hash": "4df91e1f119819859682def7b2a03907df57dfec6be6629106249a5830778b18"
+        "hash": "2086854560557eb9d533f86816e7cee9c6bb7134dd2c69c253c3decc773ea441"
     },
     {
         "id": "t27",
@@ -299,7 +299,7 @@ const TASKS = [
             "О": "1",
             "К": "10"
         },
-        "hash": "ced5674036c5013200da02f792ba3d53ce53f47c7dc0b823ec7c09b69178be04"
+        "hash": "3aded30c7c5bb48c9ebef43d2f136489654c005a2eef1cf0c37df51af325736e"
     },
     {
         "id": "t28",
@@ -309,7 +309,7 @@ const TASKS = [
             "О": "00",
             "К": "01"
         },
-        "hash": "6a9f403acdd973df41692b2d9bbaba91b9fe9d2776f42e2a9f68397d0e6f61f2"
+        "hash": "cc8d84a0ed433f0da387f8a624286ac98badff436a022aea010b3732c51d67d5"
     },
     {
         "id": "t29",
@@ -320,7 +320,7 @@ const TASKS = [
             "К": "00",
             "С": "010"
         },
-        "hash": "0036b5f93ddb9056b18c3f9ef780859b92eff2223fa4d4ec463404ad93b6d8e2"
+        "hash": "3aded30c7c5bb48c9ebef43d2f136489654c005a2eef1cf0c37df51af325736e"
     },
     {
         "id": "t30",
@@ -330,7 +330,7 @@ const TASKS = [
             "А": "0",
             "К": "01"
         },
-        "hash": "09ec43ed1613174ed4a9696cec2e38631451540b1f9be5563a26d97384d4435f"
+        "hash": "566375f7101e331bc27ff758f035240f4a08903920ad9d90576527ece499050e"
     },
     {
         "id": "t31",
@@ -340,7 +340,7 @@ const TASKS = [
             "А": "0",
             "М": "10"
         },
-        "hash": "b740539eb6a32baa156b2c56beadabdc1f82330fa96b21a501aa789f15e9e699"
+        "hash": "3aded30c7c5bb48c9ebef43d2f136489654c005a2eef1cf0c37df51af325736e"
     },
     {
         "id": "t32",
@@ -353,7 +353,7 @@ const TASKS = [
             "С": "101",
             "Т": "110"
         },
-        "hash": "e841e77cfb4c61d734c0d4ce45470fa5e24d105aeda734043e62d569bdcb3ac8"
+        "hash": "398f0de1986e42f2c8d307652067ebe8f79be960ecb9f0722c564292cc84e25b"
     },
     {
         "id": "t33",
@@ -364,6 +364,6 @@ const TASKS = [
             "К": "10",
             "Р": "100"
         },
-        "hash": "957caede92dfa20589d09bb6d0efcf5d77e6aa38c2b93dec3dba267c3d478c9d"
+        "hash": "b740539eb6a32baa156b2c56beadabdc1f82330fa96b21a501aa789f15e9e699"
     }
 ];
