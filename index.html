@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер ЕГЭ: Условие Фано (Задание №4)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="badge">ЕГЭ №4</span>
+            <h1>Дерево Фано</h1>
+        </div>
+        <div class="mode-switch">
+            <button id="btn-mode-train" class="btn active">Тренировка (33 задачи)</button>
+            <button id="btn-mode-test" class="btn">Режим тестирования</button>
+            <button id="btn-teacher" class="btn btn-outline" title="Журнал и отчет">Учитель</button>
+        </div>
+    </header>
+
+    <!-- Стартовый экран для режима тестирования -->
+    <div id="test-setup-modal" class="modal hidden">
+        <div class="modal-card">
+            <h2>Запуск проверочной работы</h2>
+            <p class="muted">В режиме тестирования блокируется копирование, а выход со вкладки, сворачивание окна и потеря фокуса записываются в журнал учителя.</p>
+            <div class="form-group">
+                <label>Фамилия и Имя ученика:</label>
+                <input type="text" id="student-name" placeholder="Иванов Иван" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label>Класс:</label>
+                <input type="text" id="student-class" placeholder="11А" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label>Количество случайных задач:</label>
+                <select id="test-count">
+                    <option value="5" selected>5 задач (стандарт)</option>
+                    <option value="8">8 задач (углубленный)</option>
+                    <option value="10">10 задач (полный зачет)</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button id="btn-cancel-test" class="btn btn-outline">Отмена</button>
+                <button id="btn-start-test" class="btn btn-primary">Начать тест</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно учителя (ПИН: 2026) -->
+    <div id="teacher-modal" class="modal hidden">
+        <div class="modal-card wide">
+            <h2>Панель учителя</h2>
+            <div id="pin-section">
+                <p class="muted">Введите ПИН-код учителя для доступа к журналу нарушений и результатам:</p>
+                <div class="pin-row">
+                    <input type="password" id="teacher-pin-input" placeholder="••••" maxlength="10">
+                    <button id="btn-unlock-teacher" class="btn btn-primary">Войти</button>
+                </div>
+                <p id="pin-error" class="error-text hidden">Неверный ПИН-код</p>
+            </div>
+
+            <div id="teacher-dashboard" class="hidden">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-label">Ученик</span>
+                        <strong id="rep-student">—</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Решено верно</span>
+                        <strong id="rep-score">0 / 0</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Нарушения античита</span>
+                        <strong id="rep-violations" class="danger-text">0</strong>
+                    </div>
+                </div>
+
+                <h3>Журнал событий и нарушений</h3>
+                <div id="violation-log" class="log-box">Нарушений не зафиксировано.</div>
+
+                <div class="modal-actions">
+                    <button id="btn-export-report" class="btn btn-primary">Скачать отчет (.txt)</button>
+                    <button id="btn-close-teacher" class="btn btn-outline">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Баннер предупреждения античита -->
+    <div id="cheat-banner" class="cheat-banner hidden">
+        Внимание! Зафиксирован уход со страницы или потеря фокуса. Событие записано в отчет.
+    </div>
+
+    <!-- Основная рабочая область -->
+    <main class="workspace">
+        <!-- Левая колонка: условие задачи и ввод ответа -->
+        <section class="panel task-panel">
+            <div class="task-header">
+                <div class="task-nav">
+                    <button id="btn-prev" class="btn btn-sm">&larr;</button>
+                    <span id="task-counter">Задача 1 из 33</span>
+                    <button id="btn-next" class="btn btn-sm">&rarr;</button>
+                </div>
+                <div id="test-timer" class="timer hidden">00:00</div>
+            </div>
+
+            <div class="task-meta">
+                <span id="task-type-badge" class="tag">Прямое условие Фано</span>
+                <span id="task-status-badge" class="tag status-none">Не решено</span>
+            </div>
+
+            <div id="task-text" class="task-body">Загрузка задачи...</div>
+
+            <div class="answer-box">
+                <label for="answer-input">Ваш ответ:</label>
+                <div class="answer-row">
+                    <input type="text" id="answer-input" placeholder="Введите число или код..." autocomplete="off">
+                    <button id="btn-check" class="btn btn-primary">Проверить</button>
+                </div>
+                <div id="feedback-msg" class="feedback"></div>
+            </div>
+
+            <div id="finish-test-box" class="finish-box hidden">
+                <button id="btn-finish-test" class="btn btn-danger full-width">Завершить тестирование и сформировать итог</button>
+            </div>
+        </section>
+
+        <!-- Правая колонка: интерактивное дерево -->
+        <section class="panel tree-panel">
+            <div class="tree-toolbar">
+                <div class="toolbar-left">
+                    <strong>Интерактивное дерево</strong>
+                    <span class="hint">Клик по узлу — ветви 0/1; двойной клик или выбор — буква</span>
+                </div>
+                <div class="toolbar-right">
+                    <select id="fano-check-mode" title="Режим подсветки конфликтов">
+                        <option value="direct">Проверка: Прямое Фано</option>
+                        <option value="reverse">Проверка: Обратное Фано</option>
+                    </select>
+                    <button id="btn-load-known" class="btn btn-sm btn-outline" title="Построить известные коды из задачи">Нанести известные коды</button>
+                    <button id="btn-reset-tree" class="btn btn-sm btn-outline">Очистить дерево</button>
+                </div>
+            </div>
+
+            <div id="fano-warning" class="fano-warning hidden"></div>
+
+            <div class="canvas-wrapper" id="canvas-wrapper">
+                <svg id="tree-svg" width="900" height="520" viewBox="0 0 900 520"></svg>
+            </div>
+
+            <!-- Всплывающее меню управления узлом -->
+            <div id="node-popover" class="popover hidden">
+                <div class="popover-header">
+                    <span>Код узла: <strong id="pop-code">ε</strong></span>
+                    <button id="pop-close" class="close-x">&times;</button>
+                </div>
+                <div class="popover-body">
+                    <button id="pop-split" class="btn btn-sm btn-primary full-width">+ Добавить ветви (0 и 1)</button>
+                    <div class="pop-letter-row">
+                        <input type="text" id="pop-letter-input" maxlength="6" placeholder="Буква / пометка">
+                        <button id="pop-set-letter" class="btn btn-sm">ОК</button>
+                    </div>
+                    <button id="pop-delete" class="btn btn-sm btn-danger full-width">Удалить ветви ниже</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="tasks.js"></script>
+    <script src="tree.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
